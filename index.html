@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>爱不易 Aibuyi — WoW 插件管理器</title>
+  <meta name="description" content="爱不易 Aibuyi 是一款面向《魔兽世界》玩家的轻量级 Windows 桌面插件管理器，用于本地配置备份与单个插件的安装、更新。">
+  <style>
+    :root {
+      --bg: #0b1020;
+      --panel: #121a2e;
+      --text: #e8edf7;
+      --muted: #9aa8c7;
+      --line: #25304a;
+      --accent: #6ea8fe;
+      --warn: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+        "Microsoft YaHei", sans-serif;
+      background: radial-gradient(1200px 600px at 20% -10%, #1a2a4d 0%, var(--bg) 55%);
+      color: var(--text);
+      line-height: 1.7;
+    }
+    a { color: var(--accent); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+    header {
+      position: sticky; top: 0; z-index: 10;
+      backdrop-filter: blur(12px);
+      background: rgba(11, 16, 32, .78);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 16px; padding: 14px 0;
+    }
+    .brand { font-weight: 700; letter-spacing: .3px; }
+    .brand span { color: var(--muted); font-weight: 400; margin-left: 6px; }
+    .nav-links { display: flex; gap: 16px; flex-wrap: wrap; font-size: 14px; }
+    .nav-links a { color: var(--muted); }
+    .nav-links a:hover { color: var(--text); }
+    .hero { padding: 72px 0 40px; }
+    .badge {
+      display: inline-block; padding: 6px 10px; border-radius: 999px;
+      border: 1px solid #3a4b72; color: var(--warn);
+      background: rgba(255, 209, 102, .08); font-size: 13px;
+      margin-bottom: 18px;
+    }
+    h1 { font-size: clamp(34px, 6vw, 56px); line-height: 1.15; margin: 0 0 14px; }
+    h1 span { color: var(--muted); font-weight: 400; }
+    .lead { font-size: 19px; max-width: 760px; color: #d6def0; margin: 0 0 12px; }
+    .sub { color: var(--muted); max-width: 760px; margin: 0 0 26px; }
+    .actions { display: flex; gap: 12px; flex-wrap: wrap; }
+    .btn {
+      display: inline-block; padding: 11px 16px; border-radius: 10px;
+      background: var(--accent); color: #07101f; font-weight: 650;
+      border: 1px solid transparent;
+    }
+    .btn:hover { text-decoration: none; filter: brightness(1.06); }
+    section { padding: 34px 0; border-top: 1px solid var(--line); }
+    h2 { font-size: 24px; margin: 0 0 10px; }
+    .muted { color: var(--muted); }
+    .grid { display: grid; gap: 16px; }
+    .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    .card {
+      background: linear-gradient(180deg, rgba(18, 26, 46, .95), rgba(18, 26, 46, .7));
+      border: 1px solid var(--line); border-radius: 14px; padding: 18px;
+    }
+    .card h3 { margin: 0 0 8px; font-size: 17px; }
+    .card p, .card li { color: var(--muted); font-size: 14px; }
+    .diagram {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      flex-wrap: wrap; padding: 18px; border: 1px dashed #3a4b72; border-radius: 14px;
+      background: rgba(18, 26, 46, .5); font-size: 14px;
+    }
+    .diagram span {
+      padding: 8px 10px; border: 1px solid var(--line); border-radius: 8px;
+      background: rgba(11, 16, 32, .7);
+    }
+    .arrow { color: var(--muted); }
+    .principles {
+      border-left: 3px solid var(--accent); padding: 10px 14px;
+      background: rgba(110, 168, 254, .06); border-radius: 0 8px 8px 0;
+      color: #d9e2f5; font-size: 14px;
+    }
+    footer {
+      border-top: 1px solid var(--line); padding: 26px 0 40px;
+      color: var(--muted); font-size: 13px;
+    }
+    @media (max-width: 780px) {
+      .grid.three { grid-template-columns: 1fr; }
+      .hero { padding-top: 48px; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <div class="brand">爱不易 <span>Aibuyi</span></div>
+      <nav class="nav-links">
+        <a href="#features">功能</a>
+        <a href="#architecture">架构</a>
+        <a href="#principles">原则</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="hero">
+      <div class="badge">早期开发 · Early Development</div>
+      <h1>爱不易 <span>Aibuyi</span></h1>
+      <p class="lead">
+        面向《魔兽世界》玩家的轻量级 Windows 桌面插件管理器，专注本地配置备份与单个插件的安装、更新。
+      </p>
+      <p class="sub">
+        A lightweight desktop addon manager for World of Warcraft players.
+      </p>
+      <div class="actions">
+        <a class="btn" href="mailto:1023496783@qq.com">联系团队</a>
+      </div>
+    </section>
+
+    <section id="features">
+      <h2>功能</h2>
+      <div class="grid three" style="margin-top:16px;">
+        <div class="card">
+          <h3>插件目录浏览</h3>
+          <p>按分类和游戏版本筛选插件，查看插件详情与文件信息。</p>
+        </div>
+        <div class="card">
+          <h3>安装与更新</h3>
+          <p>面向单个插件的安装、更新流程，跟随版本保持插件最新。</p>
+        </div>
+        <div class="card">
+          <h3>本地配置备份</h3>
+          <p>整理本地插件配置，支持备份与恢复，方便换端和排错。</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="architecture">
+      <h2>架构</h2>
+      <div class="diagram" style="margin-top:16px;">
+        <span>Electron 桌面客户端</span>
+        <span class="arrow">→</span>
+        <span>爱不易后端 API</span>
+        <span class="arrow">→</span>
+        <span>CurseForge API / CDN</span>
+      </div>
+      <p class="muted" style="margin-top:14px;">
+        当前设计中，接入凭证仅保存在后端，不下发到桌面客户端；桌面客户端不直接调用 CurseForge API。
+      </p>
+    </section>
+
+    <section id="principles">
+      <h2>原则</h2>
+      <div class="principles" style="margin-top:16px;">
+        尊重插件作者的分发设置，保留作者署名并回链 CurseForge 项目页；不永久镜像或重托管插件文件，不缓存文件内容，下载仅按作者允许的方式流式交付给客户端。
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Aibuyi / 爱不易. CurseForge and Overwolf are trademarks of their respective owners. Aibuyi is an independent project and is not affiliated with or endorsed by CurseForge or Overwolf.</p>
+    </div>
+  </footer>
+</body>
+</html>
